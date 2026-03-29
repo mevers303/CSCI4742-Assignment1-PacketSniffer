@@ -1,0 +1,619 @@
+<!DOCTYPE html><html><head>
+      <title>a1_description</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\jafariha\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.15\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="assignment-1-network-attack-detection"><strong>Assignment 1: Network Attack Detection</strong> </h1>
+<h5 id="cscy-4742-cybersecurity-programming-and-analytics-spring-2026">CSCY 4742: Cybersecurity Programming and Analytics, Spring 2026 </h5>
+<h5 id="total-points-100">Total Points: 100 </h5>
+<hr>
+<h2 id="objective"><strong>Objective</strong> </h2>
+<p>This assignment will challenge you to develop advanced <strong>network attack detection tools</strong>. You will test their effectiveness in a controlled network environment while enhancing your understanding of network-based attacks, detection mechanisms, and real-time analysis techniques.</p>
+<p>You will implement detection for:</p>
+<ul>
+<li><strong>ICMP Flooding (Ping Flooding detection)</strong></li>
+<li><strong>SYN Flooding (TCP SYN Attack detection)</strong></li>
+<li><strong>Port Scanning (RBS-based detection)</strong></li>
+</ul>
+<p>By the end of this assignment, you will be able to detect malicious scanning and flooding activities in a <strong>Local Area Network (LAN)</strong> using Python-based tools.</p>
+<hr>
+<h2 id="learning-outcomes"><strong>Learning Outcomes</strong> </h2>
+<ul>
+<li>Understand how network scanning and flooding attacks operate.</li>
+<li>Develop a tool to detect port scanning, ICMP flooding, and SYN flooding in a LAN.</li>
+<li>Implement, test, and evaluate a real-time network defense system.</li>
+<li>Analyze network traffic and derive actionable insights for improving detection mechanisms.</li>
+</ul>
+<hr>
+<h2 id="submission-requirements"><strong>Submission Requirements</strong> </h2>
+<h4 id="a-code-submission"><strong>A. Code Submission</strong> </h4>
+<p>Submit the following Python scripts:</p>
+<ol>
+<li><code>packet_sniffer.py</code> – The packet sniffer (Part 1).</li>
+<li><code>icmp_flood_detector.py</code> – The ICMP flood detection tool (Part 2).</li>
+<li><code>syn_flood_detector.py</code> – The SYN flood detection tool (Part 3).</li>
+<li><code>port_scanner_detector.py</code> – The port scan detection tool (Part 4).</li>
+</ol>
+<p><strong>Ensure your code is well-documented with clear comments explaining its functionality.</strong></p>
+<h4 id="b-report"><strong>B. Report</strong> </h4>
+<p>Your report should be <strong>well-structured and detailed</strong>, covering the following sections:</p>
+<h5 id="1-implementation-details"><strong>1. Implementation Details</strong> </h5>
+<ul>
+<li>Provide a <strong>clear explanation</strong> of how each component works.</li>
+<li>Describe how different parts (<strong>packet sniffer, flood detectors, port scanner detector</strong>) interact.</li>
+<li>Highlight <strong>key algorithms and design choices</strong> used in detection.</li>
+</ul>
+<h5 id="2-testing-environment"><strong>2. Testing Environment</strong> </h5>
+<ul>
+<li>Describe the <strong>virtual machine setup</strong>, including OS and network configurations.</li>
+<li>List the <strong>attack tools used</strong> (e.g., <code>hping3</code>, <code>nmap</code>, <code>nc</code>).</li>
+<li>Explain how you <strong>executed attacks and captured traffic</strong> for analysis.</li>
+</ul>
+<h5 id="3-test-results-and-screenshots"><strong>3. Test Results and Screenshots</strong> </h5>
+<ul>
+<li>Include <strong>screenshots</strong> for each test case, showing:
+<ul>
+<li>The <strong>commands used</strong> to generate traffic.</li>
+<li><strong>Detector logs and alerts</strong> triggered during attacks.</li>
+<li><strong>Graphical analysis (if applicable)</strong> of packet rates over time.</li>
+</ul>
+</li>
+<li>Explain <strong>each step of the test</strong> and <strong>interpret the results</strong>.</li>
+</ul>
+<h5 id="4-results-and-analysis"><strong>4. Results and Analysis</strong> </h5>
+<ul>
+<li>Evaluate <strong>detection accuracy</strong> for <strong>port scans, ICMP floods, and SYN floods</strong>.</li>
+<li>Discuss <strong>false positives and false negatives</strong> encountered.</li>
+<li>Analyze <strong>performance impact</strong>, including:
+<ul>
+<li>CPU and memory usage during detection.</li>
+<li>Log file growth and storage efficiency.</li>
+<li>Detection speed and responsiveness in real-time.</li>
+</ul>
+</li>
+</ul>
+<h5 id="5-findings-and-recommendations"><strong>5. Findings and Recommendations</strong> </h5>
+<ul>
+<li>Outline <strong>challenges faced</strong> during implementation and debugging.</li>
+<li>Suggest <strong>improvements</strong> for:
+<ul>
+<li><strong>Reducing false positives</strong> while maintaining detection accuracy.</li>
+<li><strong>Optimizing performance</strong>, such as better data structures or threading.</li>
+<li><strong>Enhancing real-world deployment</strong>, including firewall integration or alert automation.</li>
+</ul>
+</li>
+</ul>
+<h4 id="c-optional-demo-video"><strong>C. Optional Demo Video</strong> </h4>
+<ul>
+<li>A short video (3–5 min) demonstrating your detection tools in action, showing both normal traffic and attacks being detected.</li>
+</ul>
+<hr>
+<h2 id="grading-rubric"><strong>Grading Rubric</strong> </h2>
+<table>
+<thead>
+<tr>
+<th><strong>Criteria</strong></th>
+<th><strong>Points</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Updated Packet Sniffer</strong></td>
+<td>10</td>
+<td>Accurate and efficient sniffer implementation.</td>
+</tr>
+<tr>
+<td><strong>ICMP Flood Detection</strong></td>
+<td>15</td>
+<td>Correctly detects and alerts ICMP flood attacks.</td>
+</tr>
+<tr>
+<td><strong>SYN Flood Detection</strong></td>
+<td>20</td>
+<td>Correctly detects and alerts SYN flood attacks.</td>
+</tr>
+<tr>
+<td><strong>Port Scan Detection</strong></td>
+<td>25</td>
+<td>Effective port scanning detection using Rate-Based Blocking (RBS).</td>
+</tr>
+<tr>
+<td><strong>Documentation</strong></td>
+<td>30</td>
+<td>Comprehensive documentation for all scenarios with in-depth analysis and well-structured documentation.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div style="text-align: center; margin: 15px 1;">
+    <hr style="border: 5px; height: 20px; width: 100%;">
+</div>
+<h2 id="tasks-four-parts-100-total">Tasks: Four Parts (100 total) </h2>
+<h2 id="network-setup"><strong>Network Setup</strong> </h2>
+<ul>
+<li>You will use <strong>three</strong> virtual machines (VMs) in the same LAN (<code>192.168.10.0/24</code>):
+<ul>
+<li><strong>Defense Machine (Kali Linux)</strong>: Runs the detection tool.</li>
+<li><strong>Attack Machine (Kali Linux)</strong>: Launches attacks (port scanning, ICMP flood, SYN flood).</li>
+<li><strong>Target Machine (Metasploitable 2 - MS2)</strong>: The victim receiving attack traffic.</li>
+</ul>
+</li>
+<li><strong>Promiscuous Mode</strong>: Set <code>eth0</code> of the <strong>Defense Machine</strong> in <strong>promiscuous mode</strong> to capture all network traffic.</li>
+</ul>
+<hr>
+<h2 id="part-1-packet-sniffer-extension-10-pts"><strong>Part 1: Packet Sniffer Extension (10 pts)</strong> </h2>
+<p>In this part, you will <strong>customize your packet sniffer from Lab 3</strong> to capture <strong>all incoming and outgoing IPv4 traffic</strong> on the network. This sniffer will be used to detect <strong>port scans, ICMP floods, and SYN floods</strong> in later parts of the assignment.</p>
+<p>To ensure <strong>efficient real-time detection</strong>, your sniffer will:</p>
+<ul>
+<li><strong>Log all captured IPv4 packets in both memory and a CSV file</strong> for further analysis.</li>
+<li><strong>Store only the last 10 minutes of packet data in memory</strong>, automatically removing older entries.</li>
+<li><strong>Write logs to a CSV file periodically</strong> to avoid excessive disk writes and potential synchronization issues.</li>
+</ul>
+<hr>
+<h4 id="what-should-the-sniffer-capture"><strong>What Should the Sniffer Capture?</strong> </h4>
+<p>For each <strong>incoming IPv4 packet</strong>, extract and log the following fields:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Timestamp</strong></td>
+<td>The exact time the packet was received (<code>YYYY-MM-DD HH:MM:SS</code>).</td>
+</tr>
+<tr>
+<td><strong>Source IP</strong></td>
+<td>The sender’s IP address (attacker or normal user).</td>
+</tr>
+<tr>
+<td><strong>Destination IP</strong></td>
+<td>The machine receiving the packet.</td>
+</tr>
+<tr>
+<td><strong>Destination Port</strong></td>
+<td>The port being targeted (if applicable).</td>
+</tr>
+<tr>
+<td><strong>Protocol</strong></td>
+<td>TCP, UDP, or ICMP (ignore others).</td>
+</tr>
+<tr>
+<td><strong>TCP Flags</strong></td>
+<td>If TCP, log flags (e.g., SYN, ACK, FIN).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="logging-mechanism"><strong>Logging Mechanism</strong> </h4>
+<h5 id="1-in-memory-storage-for-real-time-detection"><strong>1. In-Memory Storage for Real-Time Detection</strong> </h5>
+<ul>
+<li>Use a <strong>deque (double-ended queue)</strong> to store the last <strong>10 minutes</strong> of captured packets.</li>
+<li>Packets older than <strong>10 minutes</strong> will be automatically removed and copied to a CSV file to prevent memory overflow.</li>
+</ul>
+<h5 id="2-csv-logging-for-long-term-analysis"><strong>2. CSV Logging for Long-Term Analysis</strong> </h5>
+<ul>
+<li>Write old packets to a CSV file.</li>
+<li>Instead of writing each packet <strong>immediately</strong>, store them in a small buffer and <strong>write in batches</strong> (e.g., every 10 seconds).</li>
+<li>This reduces disk usage and avoids potential file access conflicts when multiple detection tools read from the file.</li>
+</ul>
+<hr>
+<h4 id="command-line-arguments"><strong>Command-Line Arguments</strong> </h4>
+<p>Your sniffer should support optional parameters for flexibility:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code> or <code>--interface</code></td>
+<td>Network interface to listen on</td>
+<td><code>eth0</code></td>
+</tr>
+<tr>
+<td><code>-o</code> or <code>--output</code></td>
+<td>Log output file (CSV format)</td>
+<td><code>traffic_log.csv</code></td>
+</tr>
+</tbody>
+</table>
+<h5 id="example-usage"><strong>Example Usage</strong> </h5>
+<ol>
+<li><strong>Capture packets on <code>eth0</code> and log them to a CSV file:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 packet_sniffer.py <span class="token parameter variable">-i</span> eth0 <span class="token parameter variable">-o</span> traffic_log.csv
+</code></pre></li>
+<li><strong>Run the sniffer without saving logs (prints to screen only):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 packet_sniffer.py <span class="token parameter variable">-i</span> eth0
+</code></pre></li>
+</ol>
+<hr>
+<h4 id="testing-your-sniffer"><strong>Testing Your Sniffer</strong> </h4>
+<p>To verify that your sniffer works, test it under <strong>various network activities</strong>:</p>
+<h5 id="test-case-1-basic-ping-icmp-traffic"><strong>Test Case 1: Basic Ping (ICMP Traffic)</strong> </h5>
+<ul>
+<li><strong>Command (Executed from Attack VM):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ping</span> <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Log Output:</strong><pre data-role="codeBlock" data-info="csv" class="language-csv csv"><code><span class="token value">timestamp</span><span class="token punctuation">,</span><span class="token value">src_ip</span><span class="token punctuation">,</span><span class="token value">dst_ip</span><span class="token punctuation">,</span><span class="token value">dst_port</span><span class="token punctuation">,</span><span class="token value">protocol</span><span class="token punctuation">,</span><span class="token value">tcp_flags</span>
+<span class="token value">2026-02-16 12:30:20</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">ICMP</span><span class="token punctuation">,</span><span class="token value">ECHO_REQUEST</span>
+</code></pre></li>
+</ul>
+<h5 id="test-case-2-port-scan-detection"><strong>Test Case 2: Port Scan Detection</strong> </h5>
+<ul>
+<li><strong>Command:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>nmap <span class="token parameter variable">-p</span> <span class="token number">22,80</span>,443 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Log Output:</strong><pre data-role="codeBlock" data-info="csv" class="language-csv csv"><code><span class="token value">2026-02-16 12:30:30</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">22</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+<span class="token value">2026-02-16 12:30:31</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">80</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+<span class="token value">2026-02-16 12:30:32</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">443</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+</code></pre></li>
+</ul>
+<h5 id="test-case-3-syn-flood-attack-simulation"><strong>Test Case 3: SYN Flood Attack Simulation</strong> </h5>
+<ul>
+<li><strong>Command:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-S</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">-i</span> u1000 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Log Output (High Volume of SYN Packets):</strong><pre data-role="codeBlock" data-info="csv" class="language-csv csv"><code><span class="token value">2026-02-16 12:31:00</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">80</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+<span class="token value">2026-02-16 12:31:01</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">80</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+<span class="token value">2026-02-16 12:31:02</span><span class="token punctuation">,</span><span class="token value">192.168.10.50</span><span class="token punctuation">,</span><span class="token value">&lt;MS2-IP&gt;</span><span class="token punctuation">,</span><span class="token value">80</span><span class="token punctuation">,</span><span class="token value">TCP</span><span class="token punctuation">,</span><span class="token value">SYN</span>
+<span class="token value">...</span>
+</code></pre></li>
+</ul>
+<div style="text-align: center; margin: 15px 1;">
+    <hr style="border: 5px; height: 20px; width: 100%;">
+</div>
+<h2 id="part-2-icmp-flood-detection-15-pts"><strong>Part 2: ICMP Flood Detection (15 pts)</strong> </h2>
+<p>Starting a new python script from the packet sniffer (Part 2), develop an <strong>ICMP Flood Detector</strong> (<code>icmp_flood_detector.py</code>) to identify <strong>ICMP flooding (ping flood attacks)</strong> by monitoring <strong>ICMP Echo Requests</strong> per source IP.</p>
+<ul>
+<li><strong>Analyze logged ICMP Echo Requests</strong> to track the request rate for each source IP.</li>
+<li><strong>Implement detection logic</strong> to flag a source IP if it exceeds a predefined threshold within a given time window.</li>
+</ul>
+<hr>
+<h4 id="icmp-flood-detection"><strong>ICMP Flood Detection</strong> </h4>
+<p>ICMP flooding occurs when an attacker sends an <strong>excessive number of ICMP Echo Requests (ping requests)</strong> to overwhelm a target.</p>
+<ul>
+<li>Analyze CSV log file to detect ICMP floods.</li>
+</ul>
+<p>To detect ICMP floods, your sniffer should:</p>
+<ul>
+<li>
+<p><strong>Track ICMP requests per second for each source IP.</strong></p>
+</li>
+<li>
+<p><strong>Identify flooding behavior</strong> based on request rate.</p>
+</li>
+<li>
+<p><strong>Trigger an alert</strong> if the flood threshold is exceeded.</p>
+</li>
+</ul>
+<hr>
+<h4 id="detection-criteria"><strong>Detection Criteria</strong> </h4>
+<p>A source IP will be flagged as a <strong>potential ICMP flood attacker</strong> if:</p>
+<ol>
+<li>It sends <strong>more than 50 ICMP Echo Requests per second</strong>.</li>
+<li>This high rate is sustained for <strong>at least 3 consecutive seconds</strong>.</li>
+<li>The same source IP has <strong>previously exceeded</strong> the ICMP flood threshold within the <strong>last 30 minutes</strong>, as recorded in the <strong>CSV log file</strong>.</li>
+</ol>
+<h5 id="how-to-implement-this"><strong>How to Implement This?</strong> </h5>
+<ol>
+<li>
+<p><strong>Check In-Memory Logs (Last 10 Minutes) for Active Flooding</strong></p>
+<ul>
+<li>If a source IP is sending <strong>&gt;50 ICMP requests/sec</strong> for 3 seconds, it is flagged as suspicious.</li>
+</ul>
+</li>
+<li>
+<p><strong>Verify Past Flooding in both the CSV Log and the In-Memory Log (Last 30 Minutes)</strong></p>
+<ul>
+<li>If the same IP <strong>was flagged for flooding in the past 30 minutes</strong>, confirm it as a repeated attack.</li>
+<li><strong>Trigger an alert only if both conditions are met.</strong></li>
+</ul>
+</li>
+</ol>
+<h5 id="example-alert-with-csv-based-check"><strong>Example Alert with CSV-Based Check</strong> </h5>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>ALERT: ICMP Flood Detected! 
+Source: 192.168.10.50 | Rate: 200 requests/sec | Duration: 3 sec
+Previous flood detected in last 30 minutes: YES
+</code></pre><hr>
+<h4 id="command-to-run-the-detector"><strong>Command to Run the Detector</strong> </h4>
+<p>Example:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 icmp_flood_detector.py <span class="token parameter variable">-i</span> eth0
+</code></pre><hr>
+<h4 id="testing-scenarios"><strong>Testing Scenarios</strong> </h4>
+<p>To verify that your detector works, test it under <strong>both normal and attack conditions</strong>.</p>
+<h5 id="test-case-1-normal-ping-should-not-trigger-detection"><strong>Test Case 1: Normal Ping (Should NOT Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command (From Any Machine in the Network):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">5</span> <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>Normal pings <strong>should NOT be flagged as attacks</strong>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-2-icmp-flood-attack-should-trigger-detection"><strong>Test Case 2: ICMP Flood Attack (Should Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command (Simulate Attack from an Attacker Machine):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-1</span> <span class="token parameter variable">-flood</span> <span class="token parameter variable">-d</span> <span class="token number">120</span> <span class="token parameter variable">-a</span> <span class="token number">192.168</span>.10.50 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>The detector should <strong>detect the high rate of ICMP requests</strong>.</li>
+<li>It should <strong>trigger an alert</strong> after 3 seconds.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="capture-performance-data"><strong>Capture Performance Data</strong> </h4>
+<p>After running the tests, analyze:</p>
+<ul>
+<li>
+<p><strong>Detection Accuracy:</strong> Did the detector catch real floods while ignoring normal traffic?</p>
+</li>
+<li>
+<p><strong>False Positives/Negatives:</strong> Were there any misclassifications?</p>
+<ul>
+<li><strong>False Positive:</strong> When normal traffic is mistakenly identified as an attack.</li>
+<li><strong>False Negative:</strong> When an <strong>actual attack</strong> goes undetected.</li>
+</ul>
+</li>
+<li>
+<p><strong>Performance Impact:</strong> Did logging affect system performance?</p>
+</li>
+</ul>
+<div style="text-align: center; margin: 15px 1;">
+    <hr style="border: 5px; height: 20px; width: 100%;">
+</div>
+<h2 id="part-3-syn-flood-detection-20-pts"><strong>Part 3: SYN Flood Detection (20 pts)</strong> </h2>
+<p>Using the <strong>CSV log output</strong> from your packet sniffer (Part 2), develop a <strong>SYN Flood Detector</strong> (<code>syn_flood_detector.py</code>) to identify <strong>TCP SYN flood attacks</strong> by monitoring <strong>SYN packets</strong> per source IP.</p>
+<ul>
+<li><strong>Analyze logged TCP SYN packets</strong> from both <strong>in-memory storage and the CSV file</strong> to track request rates for each source IP.</li>
+<li><strong>Implement detection logic</strong> to flag a source IP if it exceeds a predefined threshold within a given time window.</li>
+<li><strong>Check historical logs (past 30 minutes in CSV) to identify repeat attackers.</strong></li>
+</ul>
+<hr>
+<h4 id="syn-flood-detection"><strong>SYN Flood Detection</strong> </h4>
+<p>A SYN flood attack occurs when an attacker <strong>sends a large number of SYN (synchronization) packets</strong> to a target, overwhelming its ability to establish TCP connections.</p>
+<p>Your detector should:</p>
+<ul>
+<li><strong>Track incoming TCP SYN packets per second per source IP</strong> using in-memory and file storage for real-time and historical detection.</li>
+<li><strong>Trigger an alert</strong> if a source IP exceeds the flood threshold.</li>
+</ul>
+<hr>
+<h4 id="detection-criteria-1"><strong>Detection Criteria</strong> </h4>
+<p>A source IP will be flagged as a <strong>potential SYN flood attacker</strong> if:</p>
+<ol>
+<li>It sends <strong>more than 100 SYN packets per second</strong>.</li>
+<li>This high rate is sustained for <strong>at least 3 consecutive seconds</strong>.</li>
+<li>The same source IP has <strong>previously exceeded</strong> the SYN flood threshold within the <strong>last 30 minutes</strong>, as recorded in the <strong>CSV log file</strong>.</li>
+</ol>
+<h5 id="why-these-thresholds"><strong>Why These Thresholds?</strong> </h5>
+<ul>
+<li><strong>Normal TCP connections</strong> send <strong>one SYN packet per connection attempt</strong>.</li>
+<li>Attackers use tools like <strong>hping3</strong> to send <strong>hundreds or thousands of SYN requests per second</strong>.</li>
+<li><strong>The 3-second window</strong> helps <strong>reduce false positives</strong> caused by brief spikes.</li>
+<li><strong>Looking back 30 minutes in the CSV log</strong> prevents attackers from evading detection by briefly stopping their attack.</li>
+</ul>
+<hr>
+<h4 id="example-alert-log-if-flood-detected"><strong>Example Alert Log (If Flood Detected)</strong> </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>ALERT: SYN Flood Detected! 
+Source: 192.168.10.50 | Rate: 300 SYN packets/sec | Duration: 3 sec
+Previous SYN flood detected in last 30 minutes: YES
+</code></pre><hr>
+<h4 id="command-to-run-the-detector-1"><strong>Command to Run the Detector</strong> </h4>
+<p>Example:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 syn_flood_detector.py <span class="token parameter variable">-i</span> eth0
+</code></pre><hr>
+<h4 id="testing-scenarios-1"><strong>Testing Scenarios</strong> </h4>
+<p>To verify that your detector works, test it under <strong>both normal and attack conditions</strong>.</p>
+<h5 id="test-case-1-normal-tcp-connection-should-not-trigger-detection"><strong>Test Case 1: Normal TCP Connection (Should NOT Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command (From Any Machine in the Network):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">nc</span> <span class="token parameter variable">-zv</span> <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span> <span class="token number">80</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>A normal TCP handshake should <strong>not</strong> trigger detection.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-2-syn-flood-attack-should-trigger-detection"><strong>Test Case 2: SYN Flood Attack (Should Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command (Simulate Attack from an Attacker Machine):</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-S</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">-i</span> u1000 <span class="token parameter variable">-a</span> <span class="token number">192.168</span>.10.50 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>The detector should <strong>detect the high rate of SYN packets</strong>.</li>
+<li>It should <strong>trigger an alert</strong> after 3 seconds.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-3-verifying-csv-based-syn-flood-detection"><strong>Test Case 3: Verifying CSV-Based SYN Flood Detection</strong> </h5>
+<p><strong>Scenario:</strong> The attacker <strong>pauses</strong> their attack and resumes later.</p>
+<ol>
+<li>
+<p><strong>Initial Flood (First Attack, Logged in CSV)</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-S</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">-i</span> u1000 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre><ul>
+<li><strong>Detection triggered</strong></li>
+<li>Alert is logged, and details are stored in the CSV file.</li>
+</ul>
+</li>
+<li>
+<p><strong>Attack Pauses for 15 Minutes</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sleep</span> <span class="token number">900</span>  <span class="token comment"># Wait for 15 minutes</span>
+</code></pre></li>
+<li>
+<p><strong>Attack Resumes (Detector Checks CSV for Past Activity)</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-S</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">-i</span> u1000 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+</ol>
+<ul>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>The detector <strong>checks the CSV log</strong> and sees that <strong>this IP has flooded before</strong>.</li>
+<li><strong>The attack is flagged immediately, even if it doesn't last 3 seconds.</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-4-syn-flood-with-ip-spoofing"><strong>Test Case 4: SYN Flood with IP Spoofing</strong> </h5>
+<p><strong>Attack Strategy:</strong> Instead of sending SYN packets from a <strong>single source IP</strong>, the attacker <strong>spoofs multiple random IP addresses</strong>. This makes it <strong>harder to detect</strong> using traditional rate-based detection methods since no single IP appears to be flooding.</p>
+<h5 id="command-simulate-attack-from-the-attack-machine"><strong>Command (Simulate Attack from the Attack Machine):</strong> </h5>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>hping3 <span class="token parameter variable">-S</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">-i</span> u1000 --rand-source <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre><h5 id="explanation"><strong>Explanation:</strong> </h5>
+<ul>
+<li><code>-S</code> → Send <strong>SYN</strong> packets.</li>
+<li><code>-p 80</code> → Target port <strong>80</strong> (can be changed).</li>
+<li><code>-i u1000</code> → Send packets <strong>every 1000 microseconds (~1000 packets/sec)</strong>.</li>
+<li><code>--rand-source</code> → <strong>Randomize the source IP</strong> to evade detection.</li>
+<li><code>&lt;MS2-IP&gt;</code> → The target (Metasploitable 2 VM).</li>
+</ul>
+<h5 id="expected-behavior"><strong>Expected Behavior:</strong> </h5>
+<ul>
+<li>Since the <strong>detector only checks per-IP thresholds</strong>, the attack <strong>may not be flagged</strong>, as each spoofed IP sends a small number of packets.</li>
+</ul>
+<hr>
+<h4 id="capture-performance-data-1"><strong>Capture Performance Data</strong> </h4>
+<p>After running the tests, analyze:</p>
+<ul>
+<li><strong>Detection Accuracy:</strong> Did the detector correctly identify SYN flood attacks in all cases? Explain</li>
+<li><strong>False Positives/Negatives:</strong> Were there any misclassifications?</li>
+<li><strong>Performance Impact:</strong> Does logging affect system performance?</li>
+</ul>
+<div style="text-align: center; margin: 15px 1;">
+    <hr style="border: 5px; height: 20px; width: 100%;">
+</div>
+<h2 id="part-4-port-scan-detection-25-pts"><strong>Part 4: Port Scan Detection (25 pts)</strong> </h2>
+<p>Starting a new python script from the packet sniffer (Part 2), develop a <strong>Port Scanner Detector</strong> (<code>port_scanner_detector.py</code>) to identify <strong>port scanning activity</strong> by monitoring <strong>first-contact connection attempts</strong> per source IP.</p>
+<ul>
+<li><strong>Analyze logged connection attempts</strong> to track how frequently a source IP scans different ports.</li>
+<li><strong>Implement detection logic</strong> based on the <strong>Rate-Based Blocking (RBS) method</strong> to flag suspicious behavior.</li>
+<li><strong>Check historical logs (past 30 minutes in CSV) to identify repeat scanners.</strong></li>
+<li><strong>Test detection using both your own port scanner from Part 1 and Nmap.</strong></li>
+</ul>
+<hr>
+<h4 id="port-scanning-detection"><strong>Port Scanning Detection</strong> </h4>
+<p>Port scanning is a reconnaissance technique used by attackers to identify <strong>open ports and services</strong> on a target machine. It involves rapidly connecting to multiple ports in a short time frame.</p>
+<p>Your detector should:</p>
+<ul>
+<li><strong>Track all first-contact connection attempts</strong> <code>&lt;srcIP, srcPort&gt; → &lt;dstIP, dstPort&gt;</code>.</li>
+<li><strong>Monitor the "fan-out rate"</strong> (how many unique ports a source IP tries to contact).</li>
+<li><strong>Use time-based thresholds</strong> to differentiate normal connections from scanning behavior.</li>
+<li><strong>Check historical logs (past 30 minutes) in the CSV file to detect recurring scanning attempts.</strong></li>
+</ul>
+<hr>
+<h4 id="detection-criteria-2"><strong>Detection Criteria</strong> </h4>
+<p>A source IP will be flagged as a <strong>potential port scanner</strong> if:</p>
+<ol>
+<li>It attempts to connect to <strong>more than 5 unique ports per second</strong>.</li>
+<li>It attempts to connect to <strong>more than 100 unique ports per minute</strong>.</li>
+<li>It attempts to connect to <strong>more than 300 unique ports per 5 minutes</strong>.</li>
+<li>The same source IP has been <strong>previously flagged for port scanning within the last 30 minutes</strong>, as recorded in the <strong>CSV log file</strong>.</li>
+</ol>
+<h5 id="why-these-thresholds-1"><strong>Why These Thresholds?</strong> </h5>
+<ul>
+<li>Normal applications interact with <strong>a limited set of ports</strong>.</li>
+<li>Port scanners like <strong>Nmap</strong> and <strong>your own scanner from Part 1</strong> attempt to connect to <strong>many ports quickly</strong>.</li>
+<li><strong>The 3-tiered time-based thresholds</strong> help reduce false positives from applications like web browsers, which open multiple connections.</li>
+<li><strong>Checking the CSV log</strong> prevents attackers from bypassing detection by temporarily stopping their scan.</li>
+</ul>
+<hr>
+<h4 id="example-alert-log-if-scanner-detected"><strong>Example Alert Log (If Scanner Detected)</strong> </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>ALERT: Port Scanner Detected! 
+Source: 192.168.10.50 | Fan-Out Rate: 120 ports/min | Reason: Exceeded 100 ports/min threshold
+Previous port scan detected in last 30 minutes: YES
+</code></pre><hr>
+<h4 id="command-to-run-the-detector-2"><strong>Command to Run the Detector</strong> </h4>
+<p>Example:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 port_scanner_detector.py <span class="token parameter variable">-i</span> eth0
+</code></pre><hr>
+<h4 id="testing-scenarios-2"><strong>Testing Scenarios</strong> </h4>
+<p>To verify that your detector works, test it under <strong>different port scanning speeds</strong> using both <strong>your own scanner from Part 1 and Nmap</strong>.</p>
+<h5 id="test-case-1-normal-service-connection-should-not-trigger-detection"><strong>Test Case 1: Normal Service Connection (Should NOT Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">nc</span> <span class="token parameter variable">-zv</span> <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span> <span class="token number">22</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>A normal SSH connection attempt should <strong>not</strong> trigger detection.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-2-port-scanning-with-your-own-scanner-should-trigger-detection"><strong>Test Case 2: Port Scanning with Your Own Scanner (Should Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 port_scanner.py <span class="token parameter variable">-t</span> <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span> <span class="token parameter variable">-p</span> <span class="token number">1</span>-1024 <span class="token parameter variable">-w</span> <span class="token number">0</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>The detector should <strong>detect the high number of first-contact connections</strong>.</li>
+<li>It should <strong>trigger an alert</strong> if thresholds are exceeded.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="test-case-3-port-scanning-with-nmap-should-trigger-detection"><strong>Test Case 3: Port Scanning with Nmap (Should Trigger Detection)</strong> </h5>
+<ul>
+<li><strong>Command:</strong><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>nmap <span class="token parameter variable">-p</span> <span class="token number">1</span>-1024 <span class="token operator">&lt;</span>MS2-IP<span class="token operator">&gt;</span>
+</code></pre></li>
+<li><strong>Expected Behavior:</strong>
+<ul>
+<li>The detector should <strong>detect the high number of first-contact connections</strong>.</li>
+<li>It should <strong>trigger an alert</strong> if thresholds are exceeded.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="capture-performance-data-2"><strong>Capture Performance Data</strong> </h4>
+<p>After running the tests, analyze:</p>
+<ul>
+<li><strong>Detection Accuracy:</strong> Did the detector correctly identify port scanning?</li>
+<li><strong>False Positives/Negatives:</strong>
+<ul>
+<li><strong>False Positive:</strong> A normal connection is mistaken for a scan.</li>
+<li><strong>False Negative:</strong> A real scan is missed due to slow timing.</li>
+</ul>
+</li>
+<li><strong>Performance Impact:</strong> Does the detector slow down under high network load?</li>
+</ul>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
