@@ -1,8 +1,10 @@
 import socket
 import struct
 from collections import deque
-import logging
 import time
+import argparse
+import platform
+from pathlib import Path
 
 # GLOBALS
 
@@ -10,10 +12,22 @@ import time
 packet_history = deque()
 # timestamp of last file dump
 last_dump_time = 0
+# log file name
+log_file = None
+# network interface to sniff on
+interface = None
 
 
-# configuration for logging
-logging.basicConfig(level=logging.DEBUG)
+# argument parsing function
+def parse_args():
+    parser = argparse.ArgumentParser(description='A simple packet sniffer')
+    parser.add_argument('--interface', '-i', type=str, default='eth0', help='Network interface to sniff on (default: eth0)')
+    parser.add_argument('--output', '-o', type=str, default=None, help='Output file for packet history (default: (no logging)')
+
+    args = parser.parse_args()
+    global interface, log_file
+    interface = args.interface
+    log_file = args.output
 
 
 def parse_dns(data):
@@ -105,69 +119,112 @@ def ethernet_dissect(ethernet_data):
 
 
 
-def process_ipv4_packet(ip_info):
+def log_packet(log_data):
 
+    # save the packet to our in-memory history
+    packet_history.append(log_data)
     # well use the current timestamp a few times
     current_time = time.time()
 
-    # add timestamp to the packet info
-    ip_info['timestamp'] = current_time
-    # add to packet history (memory)
-    packet_history.append(ip_info)
+    # if it's been more than 10 seconds and the oldest packet is older than 10 minutes, dump packets older than 10 minutes to file and clear from memory
+    if current_time - last_dump_time > 10 and packet_history[0]["Timestamp"] > current_time - 60 * 10:
 
-    # if it's been more than 10 seconds, dump packets older than 10 minutes to file and clear from memory
-    if current_time - last_dump_time > 10:  # 10 seconds
+        # number of packets we've dumped
+        dumped_packets = 0
+
+        # if log_file is None, we just want to clear old packets from memory without writing to file
+        if log_file is None:
+            while current_time - packet_history[0]["Timestamp"] > 60 * 10:  # 10 minutes
+                packet_history.popleft()
+                dumped_packets += 1
+            print(f"Cleared {dumped_packets} packets from memory.")
+            return
+        
+        new_file = False
+        if not Path(log_file).exists():
+            new_file = True
 
         # write to file
-        with open('packet_history.csv', 'a') as f:
-            for packet in packet_history:
-                if current_time - packet["timestamp"] > 600:  # 10 minutes
-                    f.write(f"{packet['timestamp']},{packet['Source IP']},{packet['Destination IP']},{packet['Protocol']}\n")
-                else:
-                    # we've found the point in the queue where packets are newer than 10 minutes, we can stop checking
-                    break
+        with open(log_file, 'a') as f:
+            # if this is a new file, write the header
+            if new_file:
+                f.write("Timestamp,Source IP,Destination IP,Destination Port,Protocol,TCP Flags\n")
+            
+            # pop packets from the left of the deque until we find a packet that is less than 10 minutes old, writing each popped packet to file
+            while current_time - packet_history[0]["Timestamp"] > 60 * 10:  # 10 minutes
+                # pop_left() will remove the packet from memory
+                packet = packet_history.popleft()
+                f.write(f"{packet['Timestamp']},{packet['Source IP']},{packet['Destination IP']},{packet['Destination Port']},{packet['Protocol']},{packet['TCP Flags']}\n")
+                dumped_packets += 1
 
+        if dumped_packets > 0:
+            print(f"Dumped {dumped_packets} packets to file.")
 
 
 def main():
+    # parse command line arguments
+    parse_args()
+
     packets = socket.socket(socket.PF_PACKET, socket.SOCK_RAW, socket.htons(0x0003))
+    if platform.system() == "Linux":
+        packets.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, interface.encode())
     
     while True:
         raw_data, address = packets.recvfrom(65536)
         # print(raw_data)
 
         eth_info = ethernet_dissect(raw_data)
-        print(f"Destination MAC: {eth_info['Destination MAC']}, Source MAC: {eth_info['Source MAC']}, Protocol: {eth_info['Protocol']}")
+        # print(f"Destination MAC: {eth_info['Destination MAC']}, Source MAC: {eth_info['Source MAC']}, Protocol: {eth_info['Protocol']}")
 
         if eth_info['Protocol'] == 8:  # IPv4
 
             # parse the IP header and extract protocol information
             ip_info = ipv4_dissect(eth_info['Data'])
-            print(f"Source IP: {ip_info['Source IP']}, Destination IP: {ip_info['Destination IP']}, Protocol: {ip_info['Protocol']}")
+            # print(f"Source IP: {ip_info['Source IP']}, Destination IP: {ip_info['Destination IP']}, Protocol: {ip_info['Protocol']}")
 
-            # if ip_info['Protocol'] == 6:  # TCP
-            #     tcp_info = tcp_dissect(ip_info['Data'])
-            #     # print(f"Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}")
-            #     # print("TCP Flags:")
-            #     # for flag, status in tcp_info['Flags'].items():
-            #     #     print(f"  {flag}: {'Set' if status else 'Not Set'}")
-            #     if tcp_info['Source Port'] == 80 or tcp_info['Destination Port'] == 80:
-            #         http_info = parse_http(tcp_info['Payload'])
-            #         if http_info:
-            #             print(http_info['HTTP Data'][:100])
+            # start to build our log data structure with the IP info
+            log_data = {
+                "Timestamp": time.time(),
+                "Source IP": ip_info["Source IP"],
+                "Destination IP": ip_info['Destination IP'],
+                "Destination Port": None,  # we'll fill this in later if it's TCP or UDP
+                "Protocol": None,
+                "TCP Flags": None  # we'll fill this in later if it's TCP
+            }
+
+            if ip_info['Protocol'] == 6:  # TCP
+                tcp_info = tcp_dissect(ip_info['Data'])
+                log_data['Protocol'] = 'TCP'
+                log_data['Destination Port'] = tcp_info['Destination Port']
+                log_data['TCP Flags'] = "+".join([flag for flag, status in tcp_info['Flags'].items() if status])
+                print(f"TCP Packet -> Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}")
+                # print("TCP Flags:")
+                # for flag, status in tcp_info['Flags'].items():
+                #     print(f"  {flag}: {'Set' if status else 'Not Set'}")
+                if tcp_info['Source Port'] == 80 or tcp_info['Destination Port'] == 80:
+                    http_info = parse_http(tcp_info['Payload'])
+                    if http_info:
+                        print(http_info['HTTP Data'][:100])
 
             if ip_info['Protocol'] == 17:  # UDP
                 udp_info = udp_dissect(ip_info['Data'])
-                print(f"UDP Packet!\nSource Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
+                # save the destination port to our log data structure
+                log_data['Protocol'] = 'UDP'
+                log_data['Destination Port'] = udp_info['Destination Port']
+                print(f"UDP Packet -> Source Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
                 if udp_info['Source Port'] == 53 or udp_info['Destination Port'] == 53:
                     dns_info = parse_dns(udp_info['Payload'])
                     if dns_info:
                         for key, value in dns_info.items():
                             print(f"{key}: {value}")
 
-            # if ip_info['Protocol'] == 1:  # ICMP
-            #     icmp_info = icmp_dissect(ip_info['Data'])
-            #     print(f"ICMP Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
+            if ip_info['Protocol'] == 1:  # ICMP
+                icmp_info = icmp_dissect(ip_info['Data'])
+                log_data['Protocol'] = 'ICMP'
+                print(f"ICMP Packet -> Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
+
+            # log the packet to our in-memory history and potentially dump to file
+            log_packet(log_data)
 
 
 
