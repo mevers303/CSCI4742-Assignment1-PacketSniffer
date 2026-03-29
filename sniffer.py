@@ -5,6 +5,7 @@ import time
 import argparse
 import platform
 from pathlib import Path
+import datetime
 
 # GLOBALS
 
@@ -148,7 +149,7 @@ def log_packet(log_data):
         with open(log_file, 'a') as f:
             # if this is a new file, write the header
             if new_file:
-                f.write("Timestamp,Source IP,Destination IP,Destination Port,Protocol,TCP Flags\n")
+                f.write("Timestamp,Source IP,Destination IP,Destination Port,Protocol,TCP Flags/ICMP Type\n")
             
             # pop packets from the left of the deque until we find a packet that is less than 10 minutes old, writing each popped packet to file
             while current_time - packet_history[0]["Timestamp"] > 60 * 10:  # 10 minutes
@@ -197,7 +198,7 @@ def main():
                 log_data['Protocol'] = 'TCP'
                 log_data['Destination Port'] = tcp_info['Destination Port']
                 log_data['TCP Flags'] = "+".join([flag for flag, status in tcp_info['Flags'].items() if status])
-                print(f"TCP Packet -> Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}")
+                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} TCP Packet -> Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}")
                 # print("TCP Flags:")
                 # for flag, status in tcp_info['Flags'].items():
                 #     print(f"  {flag}: {'Set' if status else 'Not Set'}")
@@ -211,7 +212,7 @@ def main():
                 # save the destination port to our log data structure
                 log_data['Protocol'] = 'UDP'
                 log_data['Destination Port'] = udp_info['Destination Port']
-                print(f"UDP Packet -> Source Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
+                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} UDP Packet -> Source Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
                 if udp_info['Source Port'] == 53 or udp_info['Destination Port'] == 53:
                     dns_info = parse_dns(udp_info['Payload'])
                     if dns_info:
@@ -221,7 +222,9 @@ def main():
             if ip_info['Protocol'] == 1:  # ICMP
                 icmp_info = icmp_dissect(ip_info['Data'])
                 log_data['Protocol'] = 'ICMP'
-                print(f"ICMP Packet -> Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
+                # we'll log the ICMP type in the TCP Flags column of our CSV for simplicity
+                log_data['TCP Flags'] = icmp_info['Type']
+                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} ICMP Packet -> Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
 
             # log the packet to our in-memory history and potentially dump to file
             log_packet(log_data)
