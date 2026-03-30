@@ -121,6 +121,9 @@ def ethernet_dissect(ethernet_data):
 
 
 def log_packet(log_data):
+    global last_dump_time
+    global packet_history
+    global log_file
 
     # save the packet to our in-memory history
     packet_history.append(log_data)
@@ -128,17 +131,17 @@ def log_packet(log_data):
     current_time = time.time()
 
     # if it's been more than 10 seconds and the oldest packet is older than 10 minutes, dump packets older than 10 minutes to file and clear from memory
-    if current_time - last_dump_time > 10 and packet_history[0]["Timestamp"] > current_time - 60 * 10:
+    if current_time - last_dump_time > 10 and current_time - packet_history[0]["Timestamp"] > 10 * 60:
 
         # number of packets we've dumped
         dumped_packets = 0
 
         # if log_file is None, we just want to clear old packets from memory without writing to file
         if log_file is None:
-            while current_time - packet_history[0]["Timestamp"] > 60 * 10:  # 10 minutes
+            while current_time - packet_history[0]["Timestamp"] > 10 * 60:  # 10 minutes
                 packet_history.popleft()
                 dumped_packets += 1
-            print(f"Cleared {dumped_packets} packets from memory.")
+            print(f"Cleared {dumped_packets} packets from memory.  {len(packet_history)} packets remain in memory.")
             return
         
         new_file = False
@@ -152,17 +155,19 @@ def log_packet(log_data):
                 f.write("Timestamp,Source IP,Destination IP,Destination Port,Protocol,TCP Flags/ICMP Type\n")
             
             # pop packets from the left of the deque until we find a packet that is less than 10 minutes old, writing each popped packet to file
-            while current_time - packet_history[0]["Timestamp"] > 60 * 10:  # 10 minutes
+            while current_time - packet_history[0]["Timestamp"] > 10 * 60:  # 10 minutes
                 # pop_left() will remove the packet from memory
                 packet = packet_history.popleft()
                 f.write(f"{packet['Timestamp']},{packet['Source IP']},{packet['Destination IP']},{packet['Destination Port']},{packet['Protocol']},{packet['TCP Flags']}\n")
                 dumped_packets += 1
 
         if dumped_packets > 0:
-            print(f"Dumped {dumped_packets} packets to file.")
+            print(f"Dumped {dumped_packets} packets to file. {len(packet_history)} packets remain in memory.")
 
 
 def main():
+    global interface
+
     # parse command line arguments
     parse_args()
 
