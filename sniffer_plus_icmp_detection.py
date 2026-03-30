@@ -23,8 +23,6 @@ three_seconds = {}
 thirty_minutes = {}
 # set of IPs we've already alerted on
 already_alerted_ips = set()
-# the last time we printed a message
-last_print_time = 0
 
 
 
@@ -199,7 +197,6 @@ def main():
     global three_seconds
     global thirty_minutes
     global already_alerted_ips
-    global last_print_time
 
     # parse command line arguments
     parse_args()
@@ -250,7 +247,7 @@ def main():
                 # save the destination port to our log data structure
                 log_data['Protocol'] = 'UDP'
                 log_data['Destination Port'] = udp_info['Destination Port']
-                # print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} UDP Packet -> Source Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
+                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} UDP Packet -> Source Port: {udp_info['Source Port']}, Destination Port: {udp_info['Destination Port']}")
                 if udp_info['Source Port'] == 53 or udp_info['Destination Port'] == 53:
                     dns_info = parse_dns(udp_info['Payload'])
                     if dns_info:
@@ -283,21 +280,16 @@ def main():
 
                 one_second = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 1]
                 if len(one_second) > threshold:
-                    # don't print more than 4 messages per second
-                    if current_time - last_print_time >= .25:
-                        print(f"{source_ip} is exceeding {threshold} packets per second in the past second with {len(one_second)} packets")
-                        last_print_time = current_time
+                    print(f"{source_ip} is exceeding {threshold} packets per second in the past second with {len(one_second)} packets")
                     # now check if they're exceeding 50 packets per second in the past 3 seconds
                     two_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 2 and current_time - timestamp >= 1]
                     this_three_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 3 and current_time - timestamp >= 2]
-                    # if the attack lasts 3 seconds or if they've already been in the 30 minute window, alert
                     if len(two_seconds) >= threshold and len(this_three_seconds) >= threshold:
                         print(f"{source_ip} is exceeding {threshold} packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
                         if source_ip in thirty_minutes and current_time - thirty_minutes[source_ip] >= 4:
-                            print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} !!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
-                            print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} Rate in past second: {len(one_second)} packets per second")
+                            print(f"!!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
                             already_alerted_ips.add(source_ip)
-                    elif source_ip not in thirty_minutes:
+                    else:
                         # store this offense in the 30 minute window
                         thirty_minutes[source_ip] = current_time
 
