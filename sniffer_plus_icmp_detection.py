@@ -259,7 +259,7 @@ def main():
                 log_data['Protocol'] = 'ICMP'
                 # we'll log the ICMP type in the TCP Flags column of our CSV for simplicity
                 log_data['TCP Flags'] = icmp_info['Type']
-                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} ICMP Packet -> Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
+                # print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} ICMP Packet -> Type: {icmp_info['Type']}, Code: {icmp_info['Code']}, Checksum: {icmp_info['Checksum']}")
 
             # log the packet to our in-memory history and potentially dump to file
             log_packet(log_data)
@@ -284,7 +284,7 @@ def main():
                     this_three_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 3 and current_time - timestamp >= 2]
                     if len(two_seconds) >= 50 and len(this_three_seconds) >= 50:
                         print(f"{source_ip} is exceeding 50 packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
-                        if source_ip in thirty_minutes:
+                        if source_ip in thirty_minutes and current_time - thirty_minutes[source_ip] >= 4:
                             print(f"!!!! ALERT !!!!! {source_ip} is performing an ICMP flood attack")
                             already_alerted_ips.add(source_ip)
                     else:
