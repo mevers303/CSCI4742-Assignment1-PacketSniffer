@@ -9,14 +9,19 @@ packety_history = []
 ip_addresses = {}
 rate_threshold = 50  # packets per second
 time_window = 30  # in minutes
+already_alerted_ips = set()  # to avoid duplicate alerts for the same IP
 
 
 def parse_arguments():
-    global input_filename
+    global input_filename, rate_threshold, time_window
     parser = argparse.ArgumentParser(description='Scan log files for ICMP flood attacks')
-    parser.add_argument('filename', type=str, help='The input log file to scan')
+    parser.add_argument('filename', '-f', type=str, nargs='?', default='traffic_history.csv', help='The input log file to scan')
+    parser.add_argument('--threshold', '-t', type=int, default=50, help='Rate threshold in packets per second')
+    parser.add_argument('--window', '-w', type=int, default=30, help='Time window in minutes')
     args = parser.parse_args()
     input_filename = args.filename
+    rate_threshold = args.threshold
+    time_window = args.window
 
 
 # function to load packet history from a CSV file
@@ -79,6 +84,10 @@ def scan_logs_for_flood():
                 ip_addresses[source_ip] = []
             this_ip_timestamps = ip_addresses[source_ip]
 
+            # skip IP's we've already alerted on
+            if source_ip in already_alerted_ips:
+                continue
+
             # add the timestamp of this packet to the list for this IP
             this_ip_timestamps.append(timestamp)
 
@@ -100,6 +109,7 @@ def scan_logs_for_flood():
                     # look for a violation in the past 30 minutes
                     if check_for_rate_violations(this_ip_timestamps):
                         print(f"!!!! ALERT !!!!! {source_ip} is exhibiting behavior consistent with an ICMP flood attack !!!!")
+                        already_alerted_ips.add(source_ip)
 
 
 
