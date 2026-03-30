@@ -1,0 +1,113 @@
+import argparse
+import csv
+from collections import deque
+
+
+# GLOBALS
+input_filename = None
+packety_history = []
+ip_addresses = {}
+rate_threshold = 50  # packets per second
+time_window = 30  # in minutes
+
+
+def parse_arguments():
+    global input_filename
+    parser = argparse.ArgumentParser(description='Scan log files for ICMP flood attacks')
+    parser.add_argument('filename', type=str, help='The input log file to scan')
+    args = parser.parse_args()
+    input_filename = args.filename
+
+
+# function to load packet history from a CSV file
+def load_packet_history():
+    try:
+        with open(input_filename, 'r') as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                # convert timestamp back to float
+                row['Timestamp'] = float(row['Timestamp'])
+                # convert "None" to None
+                row['TCP Flags/ICMP Type'] = None if row['TCP Flags/ICMP Type'] == 'None' else row['TCP Flags/ICMP Type']
+                packety_history.append(row)
+        print(f"Loaded {len(packety_history)} packets from {input_filename}")
+    except FileNotFoundError:
+        print(f"No existing packet history found at {input_filename}, exiting...")
+        exit(1)
+
+
+# a function that returns the number of packets in the last second given a list of timestamps
+def get_rate(timestamps):
+    most_recent = timestamps[-1]
+    previous_second = [timestamp for timestamp in timestamps if most_recent - timestamp <= 1]
+    return len(previous_second)
+
+
+# look for any rate violation in the history
+def check_for_rate_violations(timestamps):
+    global rate_threshold
+
+    # remove the last 3 seconds of timestamps
+    timestamps = [timestamp for timestamp in timestamps if timestamps[-1] - timestamp <= 3]
+
+    for i, timestamp in enumerate(timestamps):
+        if get_rate(timestamps[:i+1]) > rate_threshold:
+            print(f"Historic rate violation detected")
+            return True
+    
+    # no violations found
+    return False
+
+
+
+# scan a log file for ICMP flood attacks
+# rate is packets per second, time_window is in minutes
+def scan_logs_for_flood():
+    global rate_threshold
+    global time_window
+
+    # iterate through packet history
+    for i, packet in enumerate(packety_history):
+
+        # if it's an ICMP packet and the TCP Flags column (where we log ICMP type) is 8 (Echo Request)
+        if packet['Protocol'] == 'ICMP' and packet['TCP Flags/ICMP Type'] == '8':
+            source_ip = packet['Source IP']
+            timestamp = packet['Timestamp']
+
+            # if we haven't seen this IP before, add it to our dictionary with an empty list
+            if source_ip not in ip_addresses:
+                ip_addresses[source_ip] = []
+            this_ip_timestamps = ip_addresses[source_ip]
+
+            # add the timestamp of this packet to the list for this IP
+            this_ip_timestamps.append(timestamp)
+
+            # now we're going to keep only the timestamps that are within our time window and check the rate
+            
+            # first, remove timestamps that are older than our time window
+            while timestamp - this_ip_timestamps[0] > time_window * 60:
+                this_ip_timestamps.pop(0)
+
+            # second, check if they exceeded our rate threshold in the current time window
+            current_rate = get_rate(this_ip_timestamps)
+            if current_rate > rate_threshold:
+                print(f"{source_ip} is exceeding {rate_threshold} packets per second with a current rate of {current_rate} packets per second")
+                # now check if they have exceeded the rate threshold for the past 3 seconds
+                second2 = [t for t in this_ip_timestamps if timestamp - t <= 2 and timestamp - t >= 1]
+                second3 = [t for t in this_ip_timestamps if timestamp - t <= 3 and timestamp - t >= 2]
+                if len(second2) > rate_threshold and len(second3) > rate_threshold:
+                    print(f"{source_ip} is exceeding {rate_threshold} packets per second for the past 3 seconds")
+                    # look for a violation in the past 30 minutes
+                    if check_for_rate_violations(this_ip_timestamps):
+                        print(f"!!!! ALERT !!!!! {source_ip} is exhibiting behavior consistent with an ICMP flood attack !!!!")
+
+
+
+def main():
+    parse_arguments()
+    load_packet_history()
+    scan_logs_for_flood()
+
+
+if __name__ == "__main__":
+    main()
