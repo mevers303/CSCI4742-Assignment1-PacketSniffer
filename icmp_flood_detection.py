@@ -108,7 +108,7 @@ def scan_logs_for_flood():
                     print(f"{source_ip} is exceeding {rate_threshold} packets per second for the past 3 seconds")
                     # look for a violation in the past 30 minutes
                     if check_for_rate_violations(this_ip_timestamps):
-                        print(f"!!!! ALERT !!!!! {source_ip} is exhibiting behavior consistent with an ICMP flood attack !!!!")
+                        print(f"!!!! ALERT !!!!! {source_ip} is exhibiting behavior consistent with an ICMP flood attack")
                         already_alerted_ips.add(source_ip)
 
 
