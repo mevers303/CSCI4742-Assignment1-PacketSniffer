@@ -233,14 +233,14 @@ def main():
                 log_data['Protocol'] = 'TCP'
                 log_data['Destination Port'] = tcp_info['Destination Port']
                 log_data['TCP Flags'] = "+".join([flag for flag, status in tcp_info['Flags'].items() if status])
-                print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} TCP Packet -> Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}")
+                # print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} TCP Packet -> Source Port: {tcp_info['Source Port']}, Destination Port: {tcp_info['Destination Port']}, Flags: {log_data['TCP Flags'].strip()}")
                 # print("TCP Flags:")
                 # for flag, status in tcp_info['Flags'].items():
                 #     print(f"  {flag}: {'Set' if status else 'Not Set'}")
-                if tcp_info['Source Port'] == 80 or tcp_info['Destination Port'] == 80:
-                    http_info = parse_http(tcp_info['Payload'])
-                    if http_info:
-                        print(http_info['HTTP Data'][:100])
+                # if tcp_info['Source Port'] == 80 or tcp_info['Destination Port'] == 80:
+                #     http_info = parse_http(tcp_info['Payload'])
+                #     if http_info:
+                #         print(http_info['HTTP Data'][:100])
 
             if ip_info['Protocol'] == 17:  # UDP
                 udp_info = udp_dissect(ip_info['Data'])
@@ -270,22 +270,24 @@ def main():
 
             # check if they're exceeding 50 packets per second in the past second
             current_time = time.time()
-            if log_data['Protocol'] == 'ICMP' and log_data['TCP Flags'] == 8:  # Echo Request
+            # look for ICMP ping or TCP SYN
+            if (log_data['Protocol'] == 'ICMP' and log_data['TCP Flags'] == 8) or (log_data['Protocol'] == 'TCP' and "SYN" in log_data['TCP Flags']):
+                threshold = 50 if log_data['Protocol'] == 'ICMP' else 100
                 source_ip = log_data['Source IP']
                 if source_ip not in three_seconds:
                     three_seconds[source_ip] = []
                 three_seconds[source_ip].append(current_time)
 
                 one_second = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 1]
-                if len(one_second) > 50:
-                    print(f"{source_ip} is exceeding 50 packets per second in the past second with {len(one_second)} packets")
+                if len(one_second) > threshold:
+                    print(f"{source_ip} is exceeding {threshold} packets per second in the past second with {len(one_second)} packets")
                     # now check if they're exceeding 50 packets per second in the past 3 seconds
                     two_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 2 and current_time - timestamp >= 1]
                     this_three_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 3 and current_time - timestamp >= 2]
-                    if len(two_seconds) >= 50 and len(this_three_seconds) >= 50:
-                        print(f"{source_ip} is exceeding 50 packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
+                    if len(two_seconds) >= threshold and len(this_three_seconds) >= threshold:
+                        print(f"{source_ip} is exceeding {threshold} packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
                         if source_ip in thirty_minutes and current_time - thirty_minutes[source_ip] >= 4:
-                            print(f"!!!! ALERT !!!!! {source_ip} is performing an ICMP flood attack")
+                            print(f"!!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
                             already_alerted_ips.add(source_ip)
                     else:
                         # store this offense in the 30 minute window
