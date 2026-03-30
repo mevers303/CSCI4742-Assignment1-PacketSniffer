@@ -74,10 +74,13 @@ def scan_logs_for_flood():
     # iterate through packet history
     for i, packet in enumerate(packety_history):
 
-        # if it's an ICMP packet and the TCP Flags column (where we log ICMP type) is 8 (Echo Request)
-        if packet['Protocol'] == 'ICMP' and packet['TCP Flags/ICMP Type'] == '8':
+        # if it's an ICMP packet and the TCP Flags column (where we log ICMP type) is 8 (Echo Request) or a SYN packet
+        if (packet['Protocol'] == 'ICMP' and packet['TCP Flags/ICMP Type'] == '8') or (packet['Protocol'] == 'TCP' and "SYN" in packet['TCP Flags/ICMP Type']):
             source_ip = packet['Source IP']
             timestamp = packet['Timestamp']
+
+            if packet['Protocol'] == 'TCP' and "SYN" in packet['TCP Flags/ICMP Type']:
+                rate_threshold *= 2  # higher threshold for SYN packets
 
             # if we haven't seen this IP before, add it to our dictionary with an empty list
             if source_ip not in ip_addresses:
@@ -108,7 +111,7 @@ def scan_logs_for_flood():
                     print(f"{source_ip} is exceeding {rate_threshold} packets per second for the past 3 seconds")
                     # look for a violation in the past 30 minutes
                     if check_for_rate_violations(this_ip_timestamps):
-                        print(f"!!!! ALERT !!!!! {source_ip} is performing an ICMP flood attack")
+                        print(f"!!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if packet['Protocol'] == 'ICMP' else "SYN"} flood attack")
                         already_alerted_ips.add(source_ip)
 
 
