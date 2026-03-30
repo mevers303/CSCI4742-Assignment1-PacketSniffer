@@ -291,17 +291,13 @@ def main():
                     two_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 2 and current_time - timestamp >= 1]
                     this_three_seconds = [timestamp for timestamp in three_seconds[source_ip] if current_time - timestamp <= 3 and current_time - timestamp >= 2]
                     # if the attack lasts 3 seconds or if they've already been in the 30 minute window, alert
-                    if (len(two_seconds) >= threshold and len(this_three_seconds) >= threshold):
+                    if len(two_seconds) >= threshold and len(this_three_seconds) >= threshold:
                         print(f"{source_ip} is exceeding {threshold} packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
-                        print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} !!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
-                        print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} Rate in past second: {len(one_second)} packets per second")
-                        already_alerted_ips.add(source_ip)
-                    elif source_ip in thirty_minutes:
-                        print(f"{source_ip} is exceeding {threshold} packets per second in the past 3 seconds with {len(three_seconds[source_ip])} packets")
-                        print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} !!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
-                        print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} Rate in past second: {len(one_second)} packets per second")
-                        already_alerted_ips.add(source_ip)
-                    else:
+                        if source_ip in thirty_minutes and current_time - thirty_minutes[source_ip] >= 4:
+                            print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} !!!! ALERT !!!!! {source_ip} is performing an {"ICMP" if log_data['Protocol'] == 'ICMP' else "SYN"} flood attack")
+                            print(f"{datetime.datetime.now().strftime('%H:%M:%S.%f')} Rate in past second: {len(one_second)} packets per second")
+                            already_alerted_ips.add(source_ip)
+                    elif source_ip not in thirty_minutes:
                         # store this offense in the 30 minute window
                         thirty_minutes[source_ip] = current_time
 
