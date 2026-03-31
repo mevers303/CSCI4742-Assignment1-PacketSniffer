@@ -15,7 +15,7 @@ already_alerted_ips = set()  # to avoid duplicate alerts for the same IP
 def parse_arguments():
     global input_filename, rate_threshold, time_window
     parser = argparse.ArgumentParser(description='Scan log files for ICMP flood attacks')
-    parser.add_argument('filename', '-f', type=str, nargs='?', default='traffic_history.csv', help='The input log file to scan')
+    parser.add_argument('--filename', '-f', type=str, nargs='?', default='traffic_history.csv', help='The input log file to scan')
     parser.add_argument('--threshold', '-t', type=int, default=50, help='Rate threshold in packets per second')
     parser.add_argument('--window', '-w', type=int, default=30, help='Time window in minutes')
     args = parser.parse_args()

@@ -1,3 +1,7 @@
+# Assignment 1
+Mark Evers  
+Student ID #810857406
+
 ## Implementation Details
 
 - The packet sniffer works by keeping a dictionary of timestamps where the keys are the `Source IP` and the values are a array/list of timestamps (only the timestamps) of when all the packets arrived from each individual IP address.  This way, a server that receives lots of traffic from different IPs will not produce false positives.  
@@ -33,21 +37,33 @@
 ![Network config](./screenshots/network.png)
 
 - The attack tool was `hping3`.
-- For ICMP Echo flooding the command used was `sudo hping3 -1 -i u1000 192.168.56.103`
-- For SYN flooding the command used was `sudo hping3 -S -p 80 -i u1000 192.168.56.103`
   
 
 ## Explain how you executed attacks and captured traffic for analysis.
-1. Test Results and Screenshots
-Include screenshots for each test case, showing:
-The commands used to generate traffic.
-Detector logs and alerts triggered during attacks.
-Graphical analysis (if applicable) of packet rates over time.
-Explain each step of the test and interpret the results.
-1. Results and Analysis
-Evaluate detection accuracy for port scans, ICMP floods, and SYN floods.
-Discuss false positives and false negatives encountered.
-Analyze performance impact, including:
-CPU and memory usage during detection.
-Log file growth and storage efficiency.
-Detection speed and responsiveness in real-time.
+
+- To launch the packet sniffer, this is the command: `sudo python3 icmp_sniffer.py -o traffic_history.csv -i eth0`
+![Sniffer command](./screenshots/sniffer.png)
+- For ICMP Echo flooding the command used was `sudo hping3 -1 -i u1000 192.168.56.103`
+![ICMP attack command](./screenshots/icmp.png)
+- An ICMP Echo attack in action:
+![ICMP attack](./screenshots/icmp_attack.png)
+
+- For SYN flooding the command used was `sudo hping3 -S -p 80 -i u1000 192.168.56.103`
+![SYN attack command](./screenshots/syn.png)
+- For SYN flooding the command used was `sudo hping3 -S -p 80 -i u1000 192.168.56.103`
+- An ICMP Echo attack in action:
+![SYN attack](./screenshots/syn_attack.png)
+
+NOTE: My script is named `icmp_sniffer.py` but it also does SYN flood detection.
+
+
+## Test Results and Screenshots
+
+- See above section
+
+
+## Results and Analysis
+
+- The flood detection is immediately responsive because it is checked when it receives every incoming packet.
+- It kept 10 minutes worth of packets in memory and would dump older packets into the specified log file.
+- There were no significate jumps in memory during usage and never froze or slowed down
